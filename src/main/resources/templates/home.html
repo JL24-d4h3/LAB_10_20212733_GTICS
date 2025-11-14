@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiverso de personajes</title>
+
+
+
+  <style>
+      body {
+          font-family: sans-serif;
+          margin: 20px;
+      }
+      h1, h2 {
+          border-bottom: 1px solid #ccc;
+      }
+
+      .seccion {
+          border: 1px solid #aaa;
+          padding: 10px;
+          margin-bottom: 20px;
+      }
+
+      form label {
+          display: block;
+          margin-top: 5px;
+      }
+      form input {
+          width: 300px;
+      }
+
+      table {
+          border-collapse: collapse;
+          width: 100%;
+      }
+      th, td {
+          border: 1px solid #ccc;
+          padding: 5px;
+      }
+      th {
+          background-color: #f0f0f0;
+      }
+
+      .card-container {
+          display: flex;
+          flex-wrap: wrap;
+      }
+
+      .card {
+          border: 1px solid #ccc;
+          padding: 8px;
+          margin: 5px;
+          width: 180px;
+      }
+      .card img {
+          width: 100%;
+      }
+
+      #modal {
+          display: none;
+          position: fixed;
+          z-index: 100;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0,0,0,0.5);
+      }
+
+      #modal-content {
+          background-color: #fff;
+          margin: 15% auto;
+          padding: 20px;
+          border: 1px solid #000;
+          width: 80%;
+          max-height: 400px;
+          overflow-y: auto;
+      }
+      #modal-close {
+          float: right;
+          cursor: pointer;
+          font-weight: bold;
+      }
+  </style>
+</head>
+<body>
+
+<h1>Proyecto Multiverso</h1>
+
+<div class="seccion">
+  <h2>Panel General</h2>
+  <div id="dashboard">
+    <p>Total Personajes API: <span id="total-personajes">0</span></p>
+    <p>Total Exploradores Reclutados: <span id="total-exploradores">0</span></p>
+    <p>Total Becarios en nuestra API: <span id="total-becarios">0</span></p>
+    <p>Total Consultas a APIs: <span id="total-consultas">0</span></p>
+  </div>
+</div>
+
+<div class="seccion">
+  <h2>Gestión de Becarios</h2>
+  <form id="form-crear-becario">
+    <div>
+      <label>Nombre Completo:</label>
+      <input type="text" id="nombre" required>
+    </div>
+    <div>
+      <label>Carrera:</label>
+      <input type="text" id="carrera">
+    </div>
+    <div>
+      <label>Email:</label>
+      <input type="email" id="email" required>
+    </div>
+    <div>
+      <label>Universidad:</label>
+      <input type="text" id="universidad">
+    </div>
+    <div>
+      <label>País:</label>
+      <input type="text" id="pais">
+    </div>
+    <div>
+      <label>Estado:</label>
+      <input type="text" id="estado" value="Activo">
+    </div>
+    <button type="submit" style="margin-top: 10px;">Crear Becario</button>
+  </form>
+
+  <h3>Lista de Becarios</h3>
+  <table id="tabla-becarios">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Carrera</th>
+      <th>Email</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<div class="seccion">
+  <h2>Multiverso de Personajes</h2>
+
+  <h3>Rick and Morty</h3>
+  <div id="galeria-rickmorty" class="card-container"></div>
+
+  <h3>Pokémon</h3>
+  <div id="galeria-pokemon" class="card-container"></div>
+</div>
+
+<div class="seccion">
+  <h2>Generador de Exploradores</h2>
+  <button id="btn-reclutar">Reclutar Nuevo Agente</button>
+  <div id="galeria-exploradores" class="card-container" style="margin-top: 10px;">
+  </div>
+</div>
+
+<div id="modal">
+  <div id="modal-content">
+    <span id="modal-close">X</span>
+    <h2>Detalles del Personaje</h2>
+    <pre id="modal-data"></pre> </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script th:src="@{js/cliente.js}"></script>
+</body>
+</html>
